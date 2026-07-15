@@ -1,0 +1,12 @@
+@HostAddress = http://localhost:5255
+
+### 1. Without auth — should get 401 (AuthMiddleware short-circuits)
+GET {{HostAddress}}/hello
+
+### 2. With auth — should get 200 + modified body + X-Powered-By header
+GET {{HostAddress}}/hello
+X-Auth: secret
+
+### 3. Different path, with auth
+GET {{HostAddress}}/anything
+X-Auth: secret
