@@ -1,0 +1,29 @@
+@learning_identity_3_HostAddress = http://localhost:5086
+
+### 1. Register a user (repeat for @optimizely.com and @fieldnation.com addresses)
+GET {{learning_identity_3_HostAddress}}/register?email=shafayet@ait.com&password=password
+
+### 2. Login — returns a token (paste it into the Authorization headers below)
+GET {{learning_identity_3_HostAddress}}/login?email=shafayet@ait.com&password=password
+
+### 3. AIT resources — needs org=ait (e.g. shafayet@ait.com)
+GET {{learning_identity_3_HostAddress}}/ait-resources
+Authorization: Bearer <token>
+
+### 4. AIT admin resources — needs org=ait + role=admin (shafayet@ait.com)
+GET {{learning_identity_3_HostAddress}}/ait-admin-resources
+Authorization: Bearer <token>
+
+### 5. Optimizely resources — needs org=optimizely (e.g. anyone@optimizely.com)
+GET {{learning_identity_3_HostAddress}}/optimizely-resources
+Authorization: Bearer <token>
+
+### 6. Fieldnation resources — needs org=fieldnation (e.g. anyone@fieldnation.com)
+GET {{learning_identity_3_HostAddress}}/fieldnation-resources
+Authorization: Bearer <token>
+
+### 7. AIT partial CEO resources — needs the "admin-policy" (org=ait + role=admin)
+GET {{learning_identity_3_HostAddress}}/ait-partial-ceo-resources
+Authorization: Bearer <token>
+
+###
