@@ -1,0 +1,22 @@
+@learning_identity_2_HostAddress = http://localhost:5082
+
+### 1. Cookie login — response sets the codecamp cookie
+GET {{learning_identity_2_HostAddress}}/login-with-cookie?username=codecamp&password=password
+
+### 2. JWT login — response contains a token
+GET {{learning_identity_2_HostAddress}}/login-with-jwt?username=codecamp&password=password
+
+### 3. Protected by default scheme (cookie) — needs the cookie from step 1
+GET {{learning_identity_2_HostAddress}}/secure
+
+### 4. Protected by cookie only — needs the cookie from step 1
+GET {{learning_identity_2_HostAddress}}/secure-cookie
+
+### 5. Protected by JWT only — replace <token> with the token from step 2
+GET {{learning_identity_2_HostAddress}}/secure-jwt
+Authorization: Bearer <token>
+
+### 6. Protected by either scheme
+GET {{learning_identity_2_HostAddress}}/secure-both
+
+###

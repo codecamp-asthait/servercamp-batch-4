@@ -1,0 +1,10 @@
+@learning_identity_2_manual_HostAddress = http://localhost:5084
+
+### 1. JWT login — response contains a token
+GET {{learning_identity_2_manual_HostAddress}}/login-with-jwt?username=codecamp&password=password
+
+### 2. Secure — replace <token> with the token from step 1
+GET {{learning_identity_2_manual_HostAddress}}/secure
+Authorization: Bearer <token>
+
+###
