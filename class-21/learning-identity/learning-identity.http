@@ -1,0 +1,9 @@
+@learning_identity_HostAddress = http://localhost:5082
+
+GET {{learning_identity_HostAddress}}/login?username=username&password=password
+
+###
+
+GET {{learning_identity_HostAddress}}/cookie-authorized
+
+###
