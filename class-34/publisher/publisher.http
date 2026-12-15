@@ -1,0 +1,11 @@
+@baseUrl = http://localhost:5007
+
+### Info log
+POST {{baseUrl}}/api/logs
+Content-Type: application/json
+
+{
+  "level": "INFO",
+  "service": "UserService",
+  "message": "User account created successfully"
+}
