@@ -1,0 +1,22 @@
+## .NET
+bin/
+obj/
+*.user
+.vs/
+
+## Build results
+[Bb]uild/
+[Dd]ebug/
+[Rr]elease/
+*.pdb
+*.dll
+*.exe
+*.so
+*.dylib
+
+## Rider
+.idea/
+
+## OS
+.DS_Store
+Thumbs.db

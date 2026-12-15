@@ -1,0 +1,86 @@
+@DemoProject_HostAddress = http://localhost:5210
+
+### Get all todos (not archived; optional filter + sort)
+GET {{DemoProject_HostAddress}}/api/Todos?isCompleted=false&priority=High&sortBy=createdAt&sortDir=desc
+Accept: application/json
+
+###
+### Search todos by title/description
+GET {{DemoProject_HostAddress}}/api/Todos/search?q=report
+Accept: application/json
+
+###
+### Get todo by id
+GET {{DemoProject_HostAddress}}/api/Todos/d290f1ee-6c54-4b01-90e6-d701748f0852
+Accept: application/json
+
+###
+### Create todo (Priority: Low=0, Medium=1, High=2)
+POST {{DemoProject_HostAddress}}/api/Todos
+Content-Type: application/json
+
+{
+  "title": "Write report",
+  "description": "Finish the weekly report",
+  "priority": 1,
+  "dueDate": "2026-12-20T10:00:00Z"
+}
+
+###
+### Create todos (bulk)
+POST {{DemoProject_HostAddress}}/api/Todos/bulk
+Content-Type: application/json
+
+[
+  {
+    "title": "Buy milk",
+    "description": "2 litres",
+    "priority": 0,
+    "dueDate": null
+  },
+  {
+    "title": "Call plumber",
+    "description": null,
+    "priority": 2,
+    "dueDate": "2026-12-22T10:00:00Z"
+  }
+]
+
+###
+### Update todo
+PUT {{DemoProject_HostAddress}}/api/Todos/d290f1ee-6c54-4b01-90e6-d701748f0852
+Content-Type: application/json
+
+{
+  "title": "Write report (updated)",
+  "description": "Finished the weekly report",
+  "isCompleted": true,
+  "priority": 2,
+  "dueDate": "2026-12-21T10:00:00Z"
+}
+
+###
+### Toggle complete
+PATCH {{DemoProject_HostAddress}}/api/Todos/d290f1ee-6c54-4b01-90e6-d701748f0852/complete
+
+###
+### Update priority (body is the raw enum value: Low=0, Medium=1, High=2)
+PATCH {{DemoProject_HostAddress}}/api/Todos/d290f1ee-6c54-4b01-90e6-d701748f0852/priority
+Content-Type: application/json
+
+2
+
+###
+### Delete todo
+DELETE {{DemoProject_HostAddress}}/api/Todos/d290f1ee-6c54-4b01-90e6-d701748f0852
+
+###
+### Delete todos (bulk)
+DELETE {{DemoProject_HostAddress}}/api/Todos/bulk
+Content-Type: application/json
+
+[
+  "d290f1ee-6c54-4b01-90e6-d701748f0852"
+]
+
+###
