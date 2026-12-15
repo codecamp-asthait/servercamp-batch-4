@@ -1,0 +1,6 @@
+@raw_socket_HostAddress = http://localhost:5249
+
+GET {{raw_socket_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
