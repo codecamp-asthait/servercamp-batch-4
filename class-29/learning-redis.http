@@ -1,0 +1,101 @@
+@learning_redis_HostAddress = http://localhost:5139
+
+GET {{learning_redis_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
+
+## STRING
+POST {{learning_redis_HostAddress}}/string-example
+Content-Type: application/json
+
+{
+    "key": "product:42",
+    "value": { "name": "Iphone 18 pro", "price": "160000" },
+    "ttlSeconds": 60
+}
+###
+
+GET {{learning_redis_HostAddress}}/string-example/product:42
+Accept: : application/json
+
+###
+
+## Hash
+POST {{learning_redis_HostAddress}}/hash-example
+Content-Type: application/json
+
+{
+  "id": "1",
+  "name": "Alice",
+  "email": "alice@example.com"
+}
+
+### GET /hash-example/{id} — retrieve a user profile
+GET {{learning_redis_HostAddress}}/hash-example/1
+Accept: application/json
+
+###
+
+## Set
+POST {{learning_redis_HostAddress}}/set-example
+Content-Type: application/json
+
+{
+  "ip": "192.168.1.2"
+}
+
+### GET /set-example/unique-count — get unique visitor count today
+GET {{learning_redis_HostAddress}}/set-example/unique-count
+Accept: application/json
+
+###
+
+## List
+POST {{learning_redis_HostAddress}}/list-example
+Content-Type: application/json
+
+{
+  "userId": "user:1",
+  "term": "Life"
+}
+
+###
+
+GET {{learning_redis_HostAddress}}/list-example/search/history?userId=user:1
+Accept: application/json
+
+###
+
+## Sorted Set
+POST {{learning_redis_HostAddress}}/sorted-set-example
+Content-Type: application/json
+
+{
+  "productId": "product:9"
+}
+
+###
+
+GET {{learning_redis_HostAddress}}/sorted-set-example/top
+Accept: application/json
+
+###
+
+## Lock
+POST {{learning_redis_HostAddress}}/lock-example/inventory/seed
+Content-Type: application/json
+
+{
+  "count": 10
+}
+
+###
+
+GET {{learning_redis_HostAddress}}/lock-example/inventory
+Accept: application/json
+
+###
+
+POST {{learning_redis_HostAddress}}/lock-example/inventory/decrement
+Accept: application/json
