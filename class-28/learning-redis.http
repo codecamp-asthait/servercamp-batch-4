@@ -1,0 +1,15 @@
+@learning_redis_HostAddress = http://localhost:5139
+
+## STRING
+POST {{learning_redis_HostAddress}}/string-example
+Content-Type: application/json
+
+{
+    "key": "product:42",
+    "value": { "name": "Iphone 18 pro", "price": "160000" },
+    "ttlSeconds": 60
+}
+###
+
+GET {{learning_redis_HostAddress}}/string-example/product:42
+Accept: : application/json
