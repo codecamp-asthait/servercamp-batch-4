@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="dukaan.host/dukaan.host.csproj" />
+  <Project Path="dukaan.service/dukaan.service.csproj" />
+</Solution>

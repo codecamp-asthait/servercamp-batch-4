@@ -1,0 +1,17 @@
+@dukaan_host_HostAddress = http://localhost:5034
+
+### Register a merchant (creates a Tenant + Merchant user)
+POST {{dukaan_host_HostAddress}}/Tenants/register
+Content-Type: application/json
+
+{
+  "email": "merchant@example.com",
+  "phoneNumber": "+8801700000000",
+  "password": "Passw0rd!",
+  "storeName": "Example Store",
+  "slug": "example-store",
+  "category": "Grocery",
+  "country": "Bangladesh"
+}
+
+###
