@@ -1,0 +1,41 @@
+@Dukaan_Host_HostAddress = http://localhost:5295
+
+### Register a merchant (creates a Tenant + Merchant user)
+POST {{Dukaan_Host_HostAddress}}/Tenants/register
+Content-Type: application/json
+
+{
+  "email": "merchant@example.com",
+  "phoneNumber": "+8801700000000",
+  "password": "Passw0rd!",
+  "storeName": "Example Store",
+  "slug": "example-store",
+  "category": "Grocery",
+  "country": "Bangladesh"
+}
+
+###
+### Login (returns a JWT with a tenant_id claim)
+POST {{Dukaan_Host_HostAddress}}/api/Auth/login
+Content-Type: application/json
+
+{
+  "email": "merchant@example.com",
+  "password": "Passw0rd!"
+}
+
+###
+### Create a product (requires the JWT from login — paste it as the Bearer token)
+POST {{Dukaan_Host_HostAddress}}/api/Product
+Content-Type: application/json
+Authorization: Bearer <paste-token-from-login>
+
+{
+  "name": "Rice 5kg",
+  "description": "Premium miniket rice",
+  "price": 320,
+  "imageUrl": null,
+  "stockQuantity": 50
+}
+
+###
